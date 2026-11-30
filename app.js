@@ -84,7 +84,7 @@ function renderLight(){if(!cur)return;
  if(step===3){const m=PR.manque(cur);$('#manque').innerHTML=m.length?`<div class="warn">⚠ Pour un meilleur résultat, complétez : <b>${m.join(', ')}</b>.</div>`:`<div class="okb">✅ Le cahier des charges est complet.</div>`;
   $('#prompt').textContent=PR.build(cur,cur.voie);
   $('#howto').innerHTML=cur.voie==='code'?`<li>Copiez le prompt et collez-le dans Claude Code (relié à votre compte GitHub).</li><li>Joignez le kit de démarrage (ou décompressez-le dans le dossier de travail).</li><li>Claude crée le dépôt <code>${esc(PR.repo(cur))}</code>, publie l'appli et vous donne son adresse.</li><li>Revenez ici à l'étape 5 pour vérifier le dépôt.</li>`
-   :`<li>Téléchargez le <b>kit de démarrage</b> (liaison Mes Apps EPS, icônes, protection des données).</li><li>Copiez le <b>prompt</b>, ouvrez Claude, collez-le et <b>joignez le kit</b>.</li><li>Répondez aux éventuelles questions de Claude, testez l'aperçu, demandez des ajustements.</li><li>Téléchargez le <b>.zip</b> final fourni par Claude, puis passez à l'étape 4.</li>`}
+   :`<li>Téléchargez le <b>kit de démarrage</b> (liaison MesAppsEPS Prof, icônes, protection des données).</li><li>Copiez le <b>prompt</b>, ouvrez Claude, collez-le et <b>joignez le kit</b>.</li><li>Répondez aux éventuelles questions de Claude, testez l'aperçu, demandez des ajustements.</li><li>Téléchargez le <b>.zip</b> final fourni par Claude, puis passez à l'étape 4.</li>`}
  if(step===4){const n=$('#repoName');if(document.activeElement!==n)n.value=cur.gh.repo||PR.repoName(cur);$('#repoUrl').textContent='Adresse de l\'appli : '+PR.url({...cur,gh:{...cur.gh,repo:n.value}})}
  if(step===5)renderPortail()}
 
@@ -184,8 +184,8 @@ $('#chk').onclick=async()=>{const L=$('#chkL');
   if(m!=='aucune'){
    if(ev){add(/ELEVE\.(enregistrer|enregistrerChamps)\(/.test(code),'Sauvegarde des saisies de l\'élève (ELEVE.enregistrer)','Les saisies ne sont pas enregistrées avec ELEVE.enregistrer / ELEVE.enregistrerChamps.');
     add(/ELEVE\.exporter\(/.test(code),'Export .xlsx de l\'élève pour le professeur','Il manque le bouton d\'export de l\'élève (ELEVE.exporter).')}
-   else{add(/EPS\.(addLigne|setExt)\(/.test(code),'Enregistrement dans Mes Apps EPS (EPS.addLigne / setExt)','Les saisies ne sont pas enregistrées avec EPS.addLigne ou EPS.setExt.');
-    add(/EPS\.exportXLSX\(/.test(code),'Export .xlsx au format Mes Apps EPS','Il manque l\'export .xlsx (EPS.exportXLSX + EPS.downloadXLSX).');
+   else{add(/EPS\.(addLigne|setExt)\(/.test(code),'Enregistrement dans MesAppsEPS Prof (EPS.addLigne / setExt)','Les saisies ne sont pas enregistrées avec EPS.addLigne ou EPS.setExt.');
+    add(/EPS\.exportXLSX\(/.test(code),'Export .xlsx au format MesAppsEPS Prof','Il manque l\'export .xlsx (EPS.exportXLSX + EPS.downloadXLSX).');
     add(/EPS\.(importFile|importCSV|importXLSX)\(/.test(code),'Bouton « Charger la liste » (autre appareil ou autre domaine)','Il manque le bouton « Charger la liste » (EPS.importFile) quand la base est vide.',1)}
    add(!id||code.includes(`'${id}'`)||code.includes(`"${id}"`),`Identifiant d'appli « ${id} » utilisé`,`L'identifiant d'appli doit être « ${id} » dans les appels d'enregistrement.`,1)}
   add(has('icons/icon-192.png')&&has('icons/icon-512.png'),'Icônes 192 et 512 px','Il manque les icônes icons/icon-192.png et icons/icon-512.png.',1);
@@ -201,11 +201,11 @@ $('#chk').onclick=async()=>{const L=$('#chkL');
  catch(e){L.innerHTML=`<li>❌ ${esc(e.message)}</li>`}};
 function renderPortail(){const j=PR.appsJson(cur),ev=cur.app.cible==='eleve',own=(cur.gh.owner||'').toLowerCase()==='vinztoc';
  $('#appsJson').textContent=JSON.stringify(j);
- $('#testB').innerHTML=`${PR.story(cur,true)}<br><br>En séance, vérifiez : ${cur.besoin.reussite?`<b>${esc(cur.besoin.reussite)}</b>`:'<em>(critère de réussite à définir à l\'étape 1)</em>'}<br><span class="mini">Testez aussi : mode avion, appareil d'un collègue, export puis import du .xlsx dans Mes Apps EPS.</span>`;
+ $('#testB').innerHTML=`${PR.story(cur,true)}<br><br>En séance, vérifiez : ${cur.besoin.reussite?`<b>${esc(cur.besoin.reussite)}</b>`:'<em>(critère de réussite à définir à l\'étape 1)</em>'}<br><span class="mini">Testez aussi : mode avion, appareil d'un collègue, export puis import du .xlsx dans MesAppsEPS Prof.</span>`;
  $('#portailTxt').innerHTML=(ev?'Appli élève → catalogue <code>apps.json</code> du dépôt <b>Applis_EPS_Eleves</b> (elle apparaîtra aussi dans le portail prof).':'Appli prof → catalogue <code>apps.json</code> du dépôt <b>Mes_Apps_EPS</b>.')
   +(own?' Ajoutez la ligne ci-dessous dans ce fichier.':' Envoyez cette ligne au responsable du portail, ou ajoutez-la à votre propre copie du portail.')}
 $('#cpyJson').onclick=()=>copy(JSON.stringify(PR.appsJson(cur))+',','📋 Ligne apps.json copiée');
-$('#cpyMail').onclick=()=>{const j=PR.appsJson(cur);copy(`Bonjour,\n\nJ'ai créé l'appli « ${j.nom} » avec la FabrikApplis EPS et je souhaiterais l'ajouter au portail ${cur.app.cible==='eleve'?'Applis EPS Élèves':'Mes Apps EPS'}.\n\nBesoin : ${PR.story(cur,false)}\nAdresse : ${j.url}\n\nLigne pour apps.json :\n${JSON.stringify(j)}\n\nMerci !`,'✉️ Demande copiée : collez-la dans un message')};
+$('#cpyMail').onclick=()=>{const j=PR.appsJson(cur);copy(`Bonjour,\n\nJ'ai créé l'appli « ${j.nom} » avec la FabrikApplis EPS et je souhaiterais l'ajouter au portail ${cur.app.cible==='eleve'?'MesAppsEPS Élève':'MesAppsEPS Prof'}.\n\nBesoin : ${PR.story(cur,false)}\nAdresse : ${j.url}\n\nLigne pour apps.json :\n${JSON.stringify(j)}\n\nMerci !`,'✉️ Demande copiée : collez-la dans un message')};
 
 /* ───────── Partage avec la communauté ───────── */
 function shareCheck(){const s=cur.partage||{},m=[];if(!cur.gh.url)m.push('publier l\'appli (étape 4)');if(!cur.app.nom)m.push('donner un nom à l\'appli');

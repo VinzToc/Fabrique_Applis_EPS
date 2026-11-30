@@ -10,7 +10,7 @@
 <!-- ───────── PROJETS ───────── -->
 <section id="tP" class="tab act">
  <div class="card"><h2>🛠️ Créer son propre outil</h2>
-  <p style="margin:0">FabrikApplis vous accompagne en 5 étapes : <b>partir d'un besoin réel</b> (de vos élèves ou le vôtre), concevoir l'outil, le faire coder par Claude, le publier gratuitement sur GitHub Pages, puis le brancher sur Mes Apps EPS.</p>
+  <p style="margin:0">FabrikApplis vous accompagne en 5 étapes : <b>partir d'un besoin réel</b> (de vos élèves ou le vôtre), concevoir l'outil, le faire coder par Claude, le publier gratuitement sur GitHub Pages, puis le brancher sur MesAppsEPS Prof.</p>
   <div class="row"><button class="btn" id="newP">➕ Nouveau projet</button><label class="btn r" style="margin:0">📂 Ouvrir un projet (.json)<input type="file" id="impP" accept=".json,application/json" hidden></label></div>
  </div>
  <div class="card"><h2>📁 Mes projets</h2><div id="plist" class="plist"></div></div>
@@ -57,7 +57,7 @@
    <div class="q">Fonctionnalités<small>Suggestions tirées de votre besoin : gardez celles qui servent vraiment. Moins, c'est mieux pour une première version.</small></div>
    <div class="chips" data-multi="app.fonctions" id="cFn"></div>
    <label>Autres fonctionnalités ou précisions<textarea data-k="app.fonctionsLibres" placeholder="Ex. : un bip sonore toutes les 30 s ; grand affichage lisible à 5 m…"></textarea></label>
-   <label>Déroulé d'utilisation en séance <span class="mini">(facultatif, très utile à Claude)</span><textarea data-k="app.deroule" placeholder="1. J'ouvre l'appli et je choisis la classe&#10;2. Chaque élève saisit son temps de passage…&#10;3. En fin de séance, j'exporte vers Mes Apps EPS"></textarea></label>
+   <label>Déroulé d'utilisation en séance <span class="mini">(facultatif, très utile à Claude)</span><textarea data-k="app.deroule" placeholder="1. J'ouvre l'appli et je choisis la classe&#10;2. Chaque élève saisit son temps de passage…&#10;3. En fin de séance, j'exporte vers MesAppsEPS Prof"></textarea></label>
    <div class="q">Données à enregistrer par élève</div>
    <select data-k="app.donnees.mode" id="sMode" style="width:100%"></select>
    <div id="flds"></div><div class="row" id="fldAdd"><button class="btn r" id="addF">➕ Ajouter un champ</button></div>
@@ -71,7 +71,7 @@
     <label>Couleur 1<input type="color" data-k="app.c1" style="height:44px;width:100%"></label>
     <label>Couleur 2<input type="color" data-k="app.c2" style="height:44px;width:100%"></label>
    </div>
-   <label>Description courte (une phrase)<input data-k="app.desc" style="width:100%" placeholder="Allure de course en direct et bilan par élève, avec enregistrement dans Mes Apps EPS"></label>
+   <label>Description courte (une phrase)<input data-k="app.desc" style="width:100%" placeholder="Allure de course en direct et bilan par élève, avec enregistrement dans MesAppsEPS Prof"></label>
    <div class="nextp"><button class="btn r" data-go="1">⬅ Besoin</button><button class="btn b" data-go="3">Générer avec Claude ➜</button></div>
   </div>
 
@@ -139,7 +139,7 @@
    <ul class="chk" id="chkL"></ul>
    <div id="fix"></div>
    <div class="q">🧪 Tester avec le besoin de départ</div><div class="story" id="testB"></div>
-   <div class="warn">⚖️ <b>Avant l'usage avec vos élèves</b> : informez votre chef d'établissement (responsable de traitement) pour que l'appli soit inscrite au registre des traitements, et informez les élèves et leurs familles. Un modèle de mention figure dans la <a href="https://vinztoc.github.io/Mes_Apps_EPS/confidentialite.html#s14" target="_blank" rel="noopener">politique de confidentialité de Mes Apps EPS</a>.</div>
+   <div class="warn">⚖️ <b>Avant l'usage avec vos élèves</b> : informez votre chef d'établissement (responsable de traitement) pour que l'appli soit inscrite au registre des traitements, et informez les élèves et leurs familles. Un modèle de mention figure dans la <a href="https://vinztoc.github.io/Mes_Apps_EPS/confidentialite.html#s14" target="_blank" rel="noopener">politique de confidentialité de MesAppsEPS Prof</a>.</div>
    <div class="q">🔗 Intégration au portail</div>
    <p class="mini" id="portailTxt" style="margin:4px 0"></p>
    <pre class="prompt" id="appsJson"></pre>
@@ -174,15 +174,15 @@
    <li><b>Conception</b> : on choisit qui utilise l'appli, quand, sur quel appareil, avec quelles données.</li>
    <li><b>Claude</b> : FabrikApplis rédige un cahier des charges complet (prompt) et prépare un kit de démarrage. Claude code l'appli et vous rend un .zip.</li>
    <li><b>GitHub</b> : FabrikApplis crée le dépôt, y dépose les fichiers et active GitHub Pages. L'appli a son adresse web et s'installe comme une appli.</li>
-   <li><b>Vérifier</b> : contrôle automatique, test avec le critère de réussite, puis intégration au portail Mes Apps EPS ou Applis EPS Élèves.</li>
+   <li><b>Vérifier</b> : contrôle automatique, test avec le critère de réussite, puis intégration au portail MesAppsEPS Prof ou MesAppsEPS Élève.</li>
   </ol></div>
  <div class="card"><h2>🔒 Données élèves et RGPD</h2>
-  <p>Les applis créées stockent les données <b>uniquement sur l'appareil</b> (base locale du navigateur), comme Mes Apps EPS. GitHub n'héberge que le <b>code</b>, jamais de liste d'élèves : FabrikApplis bloque les fichiers de données et ajoute un <code>.gitignore</code> protecteur.</p>
+  <p>Les applis créées stockent les données <b>uniquement sur l'appareil</b> (base locale du navigateur), comme MesAppsEPS Prof. GitHub n'héberge que le <b>code</b>, jamais de liste d'élèves : FabrikApplis bloque les fichiers de données et ajoute un <code>.gitignore</code> protecteur.</p>
   <p>Ce fonctionnement local ne suffit pas à lui seul : utilisée avec des élèves, une appli est un traitement de données réalisé pour l'établissement. Le <b>chef d'établissement</b> (responsable de traitement) doit en être informé pour l'inscrire au <b>registre des traitements</b>, et les élèves et leurs familles doivent être <b>informés</b>. Aucune donnée de santé (diagnostic, contenu de certificat) ne doit être saisie : seulement l'aménagement pédagogique.</p>
   <p>Le prompt envoyé à Claude ne doit contenir <b>aucune donnée d'élève</b>. GitHub Pages enregistre l'adresse IP des appareils qui ouvrent une appli (sécurité) ; c'est mentionné dans la notice de confidentialité que chaque appli doit afficher.</p>
   <p>Une appli publiée sur un autre compte GitHub (autre adresse <code>xxx.github.io</code>) ne partage pas la base locale du portail : elle échange alors les données par <b>fichier .xlsx</b> (import de la liste, export des saisies), ce que le cahier des charges impose toujours.</p></div>
  <div class="card"><h2>🌍 Partager une appli</h2>
-  <p>À l'étape 5, « Proposer à la communauté » ouvre un ticket sur le dépôt du portail avec la fiche de l'appli et son besoin. Le responsable du portail la relit puis la valide : elle apparaît alors dans « Applis de la communauté », dans Mes Apps EPS et dans l'onglet 🌍 de FabrikApplis.</p></div>
+  <p>À l'étape 5, « Proposer à la communauté » ouvre un ticket sur le dépôt du portail avec la fiche de l'appli et son besoin. Le responsable du portail la relit puis la valide : elle apparaît alors dans « Applis de la communauté », dans MesAppsEPS Prof et dans l'onglet 🌍 de FabrikApplis.</p></div>
  <div class="card"><h2>🧑‍💻 Voie avancée : Claude Code</h2>
   <p>Si vous utilisez Claude Code relié à votre compte GitHub, choisissez cette voie à l'étape 3 : Claude crée lui-même le dépôt, y écrit les fichiers et active GitHub Pages. Les étapes 4 et 5 de FabrikApplis servent alors à vérifier le résultat.</p></div>
 </section>

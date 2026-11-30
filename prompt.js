@@ -22,21 +22,21 @@ const PR={
   if(!p.app.cible)m.push('qui manipule l\'appli');if(!p.app.nom)m.push('le nom de l\'appli');return m},
  champs(p){const c=(p.app.donnees.champs||[]).filter(x=>x.n);return c.map(x=>`  - ${x.n} : ${x.t}${x.u?` (${x.u})`:''}`).join('\n')},
  integration(p){const id=p.app.id||'mon_app',mode=p.app.donnees.mode,ex='{Date:\'AAAA-MM-JJ\', '+((p.app.donnees.champs||[]).filter(x=>x.n).map(x=>`'${x.n}':…`).join(', ')||'…')+'}';
-  if(p.app.cible==='eleve')return`Appli destinée aux ÉLÈVES (portail « Applis EPS Élèves » : ${PORTAIL_ELEVES}).
+  if(p.app.cible==='eleve')return`Appli destinée aux ÉLÈVES (portail « MesAppsEPS Élève » : ${PORTAIL_ELEVES}).
 - Charger \`eps-core.js\` PUIS \`eleve-core.js\` (fournis dans le kit, ne pas les modifier) avant le script de l'appli.
 - Ne JAMAIS importer ni contenir de liste d'élèves : l'élève s'identifie lui-même.
 ${mode==='aucune'?`- Aucune sauvegarde nécessaire : ne pas demander d'identification.`:`- Avant une sauvegarde : \`const el = await ELEVE.demander();\` (fenêtre « Qui es-tu ? », une seule fois pour toutes les applis élèves). Si \`null\` (« sans m'identifier »), l'appli reste utilisable mais ne sauvegarde pas.
 - ${mode==='lignes'?`Enregistrer chaque saisie datée : \`await ELEVE.enregistrer('${id}', ${ex});\``:`Enregistrer : \`await ELEVE.enregistrerChamps('${id}', {champ:valeur,…});\``} (retourne false si non identifié).
 - \`ELEVE.bandeau(element)\` affiche l'élève courant en haut de l'écran ; \`await ELEVE.donnees()\` relit ses saisies (historique, progression).
-- Bouton « 📤 Exporter mes résultats (.xlsx) » : \`ELEVE.exporter(['${id}'])\` → fichier que l'élève remet au professeur, qui l'importe dans Mes Apps EPS.`}`;
-  return`Appli destinée au PROFESSEUR (portail « Mes Apps EPS » : ${PORTAIL_PROF}).
+- Bouton « 📤 Exporter mes résultats (.xlsx) » : \`ELEVE.exporter(['${id}'])\` → fichier que l'élève remet au professeur, qui l'importe dans MesAppsEPS Prof.`}`;
+  return`Appli destinée au PROFESSEUR (portail « MesAppsEPS Prof » : ${PORTAIL_PROF}).
 - Charger \`eps-core.js\` (fourni dans le kit, ne pas le modifier) avant le script de l'appli.
 - Liste des élèves : \`const eleves = await EPS.all();\` → objets {id, nom, prenom, naissance, classe, regime}. Proposer un filtre par classe et une recherche.
-- Si la liste est vide (appareil sans base ou appli hébergée sur un autre domaine que le portail) : bouton « 📂 Charger la liste » → \`await EPS.importFile(fichier)\` (accepte le .xlsx de Mes Apps EPS et le .csv Pronote).
+- Si la liste est vide (appareil sans base ou appli hébergée sur un autre domaine que le portail) : bouton « 📂 Charger la liste » → \`await EPS.importFile(fichier)\` (accepte le .xlsx de MesAppsEPS Prof et le .csv Pronote).
 ${mode==='aucune'?`- Pas d'enregistrement de données élèves dans cette version.`:`- ${mode==='lignes'?`Enregistrer chaque saisie datée (sans doublon) : \`await EPS.addLigne('${id}', eleve.id, ${ex});\` — Date au format AAAA-MM-JJ.`:`Enregistrer (une saisie par élève) : \`await EPS.setExt('${id}', eleve.id, {champ:valeur,…});\``}
 - Relire les données de l'appli : \`await EPS.getExt('${id}')\` → [{id, nom, prenom, classe, data}].
-- Bouton « 💾 Enregistrer dans Mes Apps EPS » avec message d'état clair (✅ enregistré / ⚠ erreur).
-- Bouton « ⬇ Exporter (.xlsx) » : \`EPS.downloadXLSX(await EPS.exportXLSX({apps:['${id}']}), '${(p.app.nom||'MonAppli').replace(/\s/g,'')}_AAAA-MM-JJ.xlsx');\` (fichier à importer dans Mes Apps EPS sur un autre appareil).`}`},
+- Bouton « 💾 Enregistrer dans MesAppsEPS Prof » avec message d'état clair (✅ enregistré / ⚠ erreur).
+- Bouton « ⬇ Exporter (.xlsx) » : \`EPS.downloadXLSX(await EPS.exportXLSX({apps:['${id}']}), '${(p.app.nom||'MonAppli').replace(/\s/g,'')}_AAAA-MM-JJ.xlsx');\` (fichier à importer dans MesAppsEPS Prof sur un autre appareil).`}`},
  a11y(p){const pub=(p.besoin.public||[]).filter(x=>x!=='Aucun en particulier');const r=[];
   const M={'Troubles DYS':'police sans empattement, grande taille, interlignage aéré, peu de texte, pas de texte en majuscules continues','TDAH':'une seule action par écran, consignes courtes, retour immédiat, pas d\'animations distrayantes','TSA':'interface prévisible et stable, étapes annoncées, pas de sons surprises (désactivables)','Élèves allophones':'pictogrammes systématiques à côté des mots, phrases très simples, lecture vocale possible (speechSynthesis, fr-FR)','Handicap moteur':'zones tactiles très larges (≥ 60 px), pas de geste complexe (glisser, double-toucher)','Handicap visuel':'contraste élevé, taille de texte réglable, compatibilité lecteur d\'écran (aria-label)','Inaptitudes partielles':'possibilité d\'adapter la tâche ou le barème pour un élève'};
   pub.forEach(x=>r.push(`  - ${x} : ${M[x]||'adapter l\'interface'}`));return r.join('\n')},
@@ -44,7 +44,7 @@ ${mode==='aucune'?`- Pas d'enregistrement de données élèves dans cette versio
   const autre=(p.gh&&p.gh.owner)&&p.gh.owner.toLowerCase()!=='vinztoc';
   return`# Cahier des charges — ${a.nom||'Mon appli'} (${c.discipline||'EPS'}${c.activite?' · '+c.activite:''})
 
-Tu es un développeur web spécialisé dans les outils pédagogiques. Crée une **application web progressive (PWA)** complète, simple et robuste, prête à être publiée sur GitHub Pages et intégrée à l'écosystème « Mes Apps EPS ».
+Tu es un développeur web spécialisé dans les outils pédagogiques. Crée une **application web progressive (PWA)** complète, simple et robuste, prête à être publiée sur GitHub Pages et intégrée à l'écosystème « MesAppsEPS Prof ».
 
 ## 1. Le besoin (point de départ : chaque choix doit le servir)
 ${PR.story(p,false)}
@@ -75,7 +75,7 @@ Identifiant de l'appli (feuille du classeur .xlsx) : \`${a.id||'mon_app'}\`
 Champs :
 ${PR.champs(p)||'  - (à définir avec moi)'}`}
 
-## 5. Intégration à Mes Apps EPS
+## 5. Intégration à MesAppsEPS Prof
 ${PR.integration(p)}
 ${autre?`- ⚠ L'appli sera hébergée sur ${url}, un domaine différent du portail (vinztoc.github.io) : la base locale n'est PAS partagée. Les échanges passent obligatoirement par l'import de la liste et l'export .xlsx décrits ci-dessus.`:''}
 
@@ -86,7 +86,7 @@ ${autre?`- ⚠ L'appli sera hébergée sur ${url}, un domaine différent du port
 - \`manifest.webmanifest\` : name « ${a.nom||'Mon appli'} », short_name, start_url "./", scope "./", display "standalone", lang "fr", theme_color et background_color "#0a1428", les deux icônes.
 - \`sw.js\` : liste de tous les fichiers en cache ; stratégie « réseau d'abord, copie locale en secours » avec délai de 2,5 s ; nom de cache versionné (\`${a.id||'app'}-v1\`) et suppression des anciens caches. Enregistrer le service worker dans index.html.
 - Ergonomie terrain : mobile d'abord, boutons tactiles d'au moins 48 px, texte lisible en plein soleil, aucune saisie clavier quand un bouton suffit, confirmation avant toute suppression.
-- Charte graphique commune aux applis Mes Apps EPS : fond bleu nuit #0a1428, cartes semi-transparentes (effet verre), coins arrondis (16-20 px), accent en dégradé ${a.c1||'#ff8a1f'} → ${a.c2||'#2f9bff'}, police système, emoji ${a.emoji||''} dans l'en-tête.
+- Charte graphique commune aux applis MesAppsEPS Prof : fond bleu nuit #0a1428, cartes semi-transparentes (effet verre), coins arrondis (16-20 px), accent en dégradé ${a.c1||'#ff8a1f'} → ${a.c2||'#2f9bff'}, police système, emoji ${a.emoji||''} dans l'en-tête.
 ${PR.a11y(p)?`- Accessibilité (élèves à besoins particuliers) :\n${PR.a11y(p)}`:''}
 - RGPD : aucune donnée envoyée sur Internet, ni cookie, ni statistiques, ni liste d'élèves dans le code. **Aucun champ de donnée de santé** (diagnostic, pathologie, motif médical) : seulement l'aménagement pédagogique.
 - Pied de page : « ${a.nom||'Appli'}${a.auteur?` · créée par ${a.auteur}`:''} · données stockées uniquement sur cet appareil » et un lien « Confidentialité » ouvrant une courte notice (fenêtre ou page \`confidentialite.html\`) : données enregistrées et finalité, stockage local sans serveur, effacement (bouton « Effacer les données de l'appli » avec confirmation), utilisation sous la responsabilité du chef d'établissement (responsable de traitement, registre, information des familles), hébergement GitHub Pages qui enregistre l'adresse IP des visiteurs.
@@ -146,7 +146,7 @@ ${e.desc}
 
 **Adresse :** ${e.url}
 **Code source :** ${e.depot||'—'}
-**Pour :** ${e.cible==='eleve'?'les élèves (portail Applis EPS Élèves)':'le professeur (portail Mes Apps EPS)'} · ${e.discipline}${e.activite?' · '+e.activite:''}${e.niveau?' · '+e.niveau:''}
+**Pour :** ${e.cible==='eleve'?'les élèves (portail MesAppsEPS Élève)':'le professeur (portail MesAppsEPS Prof)'} · ${e.discipline}${e.activite?' · '+e.activite:''}${e.niveau?' · '+e.niveau:''}
 **Proposée par :** ${e.auteur||'—'}${e.etablissement?' — '+e.etablissement:''}${e.academie?' (académie de '+e.academie+')':''}
 
 ### Le besoin
@@ -178,5 +178,5 @@ async function kitFiles(p,opt={}){const f=[];const get=async n=>new Uint8Array(a
  f.push({name:'eps-core.js',data:await get('eps-core.js')});
  if(p.app.cible==='eleve')f.push({name:'eleve-core.js',data:await get('eleve-core.js')});
  f.push({name:'icons/icon-192.png',data:await makeIcon(p,192)},{name:'icons/icon-512.png',data:await makeIcon(p,512)},{name:'.gitignore',data:PR.gitignore});
- if(!opt.publish)f.push({name:'CAHIER_DES_CHARGES.md',data:PR.build(p,p.voie)},{name:'LISEZMOI.txt',data:`Kit de démarrage « ${p.app.nom||'Mon appli'} » — FabrikApplis EPS\n\nJoignez ce .zip à votre conversation avec Claude, avec le prompt copié depuis FabrikApplis.\n- eps-core.js${p.app.cible==='eleve'?' et eleve-core.js':''} : liaison avec Mes Apps EPS (ne pas modifier)\n- icons/ : icônes de l'appli\n- .gitignore : empêche de publier des données élèves\n- CAHIER_DES_CHARGES.md : le prompt complet\n`});
+ if(!opt.publish)f.push({name:'CAHIER_DES_CHARGES.md',data:PR.build(p,p.voie)},{name:'LISEZMOI.txt',data:`Kit de démarrage « ${p.app.nom||'Mon appli'} » — FabrikApplis EPS\n\nJoignez ce .zip à votre conversation avec Claude, avec le prompt copié depuis FabrikApplis.\n- eps-core.js${p.app.cible==='eleve'?' et eleve-core.js':''} : liaison avec MesAppsEPS Prof (ne pas modifier)\n- icons/ : icônes de l'appli\n- .gitignore : empêche de publier des données élèves\n- CAHIER_DES_CHARGES.md : le prompt complet\n`});
  return f}
