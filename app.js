@@ -202,7 +202,7 @@ $('#chk').onclick=async()=>{const L=$('#chkL');
 function renderPortail(){const j=PR.appsJson(cur),ev=cur.app.cible==='eleve',own=(cur.gh.owner||'').toLowerCase()==='vinztoc';
  $('#appsJson').textContent=JSON.stringify(j);
  $('#testB').innerHTML=`${PR.story(cur,true)}<br><br>En séance, vérifiez : ${cur.besoin.reussite?`<b>${esc(cur.besoin.reussite)}</b>`:'<em>(critère de réussite à définir à l\'étape 1)</em>'}<br><span class="mini">Testez aussi : mode avion, appareil d'un collègue, export puis import du .xlsx dans MesAppsEPS Prof.</span>`;
- $('#portailTxt').innerHTML=(ev?'Appli élève → catalogue <code>apps.json</code> du dépôt <b>Applis_EPS_Eleves</b> (elle apparaîtra aussi dans le portail prof).':'Appli prof → catalogue <code>apps.json</code> du dépôt <b>Mes_Apps_EPS</b>.')
+ $('#portailTxt').innerHTML=(ev?'Appli élève → catalogue <code>apps.json</code> du dépôt <b>MesAppsEPS_Eleve</b> (elle apparaîtra aussi dans le portail prof).':'Appli prof → catalogue <code>apps.json</code> du dépôt <b>Mes_Apps_EPS</b>.')
   +(own?' Ajoutez la ligne ci-dessous dans ce fichier.':' Envoyez cette ligne au responsable du portail, ou ajoutez-la à votre propre copie du portail.')}
 $('#cpyJson').onclick=()=>copy(JSON.stringify(PR.appsJson(cur))+',','📋 Ligne apps.json copiée');
 $('#cpyMail').onclick=()=>{const j=PR.appsJson(cur);copy(`Bonjour,\n\nJ'ai créé l'appli « ${j.nom} » avec la FabrikApplis EPS et je souhaiterais l'ajouter au portail ${cur.app.cible==='eleve'?'MesAppsEPS Élève':'MesAppsEPS Prof'}.\n\nBesoin : ${PR.story(cur,false)}\nAdresse : ${j.url}\n\nLigne pour apps.json :\n${JSON.stringify(j)}\n\nMerci !`,'✉️ Demande copiée : collez-la dans un message')};

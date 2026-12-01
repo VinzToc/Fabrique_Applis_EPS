@@ -13,14 +13,14 @@ PWA du portail **MesAppsEPS Prof** qui aide un enseignant à créer son propre o
 Dépôt `Fabrique_Applis_EPS`, y déposer le contenu de ce dossier, puis Settings → Pages → Branch `main` / root.
 URL : https://vinztoc.github.io/Fabrique_Applis_EPS/
 
-Ligne à ajouter dans `apps.json` de Mes_Apps_EPS (icône à copier dans `icons/` du portail) :
+Ligne à ajouter dans `apps.json` de MesAppsEPS_Prof (icône à copier dans `icons/` du portail) :
 ```json
 {"id":"fabriqueappliseps","nom":"FabrikApplis EPS","desc":"Aider à concevoir et publier une appli pédagogique pour l'EPS","url":"https://vinztoc.github.io/Fabrique_Applis_EPS/","icon":"icons/icon-192-Fabrique.png","emoji":"🧭","couleur":"#b030ff,#6a0fd0","categorie":"Gestion","auteur":"Vincent TOCQUIN"},
 ```
 
 ## Applis de la communauté
 - Onglet 🌍 : catalogue `communaute.json` du portail (filtres APSA / besoin / prof-élèves), « S'en inspirer » crée un projet à partir du besoin d'une appli existante (aussi via `?inspire=<id>` depuis le portail).
-- Étape 5 « Proposer à la communauté » : crée un ticket sur `VinzToc/Mes_Apps_EPS` (fiche JSON + besoin). Validation par l'étiquette `communaute-valide` (voir `.github/workflows/communaute.yml` du portail). Dépôt cible réglable dans `prompt.js` (`COMMU`).
+- Étape 5 « Proposer à la communauté » : crée un ticket sur `VinzToc/MesAppsEPS_Prof` (fiche JSON + besoin). Validation par l'étiquette `communaute-valide` (voir `.github/workflows/communaute.yml` du portail). Dépôt cible réglable dans `prompt.js` (`COMMU`).
 
 ## Exemples
 15 exemples en 5 thèmes : individualiser (natation, escalade, musculation), adapter/reformuler (gymnastique, basket, danse), accompagner (saut en longueur, tennis de table, course d'orientation), analyser sa pratique (volley-ball, handball, vitesse), organiser/suivre.

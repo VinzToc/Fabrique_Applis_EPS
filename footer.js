@@ -7,7 +7,7 @@
 (function(){
 if(window.top!==window||document.getElementById('eps-bandeau'))return;
 var sc=document.currentScript,pdc=(sc&&sc.dataset.pdc)||'prof';
-var BASE={prof:'https://vinztoc.github.io/Mes_Apps_EPS/',eleve:'https://vinztoc.github.io/Applis_EPS_Eleves/'};
+var BASE={prof:'https://vinztoc.github.io/MesAppsEPS_Prof/',eleve:'https://vinztoc.github.io/MesAppsEPS_Eleve/'};
 var base=BASE[pdc]||BASE.prof,loc=location.origin+location.pathname,
     dedans=loc.indexOf(base)===0&&/^(index\.html|confidentialite\.html|contact\.html)?$/.test(loc.slice(base.length)); /* dans le portail lui-même : liens relatifs, même onglet */
 var u=function(p){return dedans?p:base+p},tg=dedans?'':' target="_blank" rel="noopener"';

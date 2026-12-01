@@ -1,7 +1,7 @@
 /* prompt.js — rédaction du cahier des charges (prompt) envoyé à Claude, du kit de démarrage et des prompts de correction. */
-const PORTAIL_PROF='https://vinztoc.github.io/Mes_Apps_EPS/',PORTAIL_ELEVES='https://vinztoc.github.io/Applis_EPS_Eleves/';
+const PORTAIL_PROF='https://vinztoc.github.io/MesAppsEPS_Prof/',PORTAIL_ELEVES='https://vinztoc.github.io/MesAppsEPS_Eleve/';
 /* Dépôt qui reçoit les propositions « Applis de la communauté » (tickets) et héberge communaute.json */
-const COMMU={owner:'VinzToc',repo:'Mes_Apps_EPS',fichier:PORTAIL_PROF+'communaute.json',label:'communaute-valide'};
+const COMMU={owner:'VinzToc',repo:'MesAppsEPS_Prof',fichier:PORTAIL_PROF+'communaute.json',label:'communaute-valide'};
 const PR={
  lab(list,v){const x=list.find(o=>o.v===v);return x?x.t.replace(/^\S+\s/,''):v},
  besoinLabels(p){const all=[...CAT.besoins.eleve,...CAT.besoins.prof];return(p.besoin.types||[]).map(v=>(all.find(b=>b.v===v)||{t:v}).t)},
